@@ -108,16 +108,16 @@ export function BotsButton({ store, conn }: { store: Store; conn: GameConnection
                   <div key={k.kind} className="bots-row">
                     <div className="bots-kind">
                       <span className="bot-name">{k.label}</span>
-                      <span className="bot-blurb">{k.blurb}</span>
+                      <span className="bot-blurb" style={k.benched ? { color: 'var(--bad)' } : undefined}>{k.blurb}</span>
                     </div>
                     <div className="bots-stepper">
-                      <button type="button" className="btn" aria-label={`Fewer ${k.label} bots`} disabled={n <= 0} onClick={() => set(k.kind, n - 1)}>
+                      <button type="button" className="btn" aria-label={`Fewer ${k.label} bots`} disabled={n <= 0 || k.benched} onClick={() => set(k.kind, n - 1)}>
                         −
                       </button>
                       <span className="bots-count" aria-label={`${k.label} bots`}>
                         {n}
                       </span>
-                      <button type="button" className="btn" aria-label={`More ${k.label} bots`} disabled={n >= bots.maxPerKind || total >= bots.max} onClick={() => set(k.kind, n + 1)}>
+                      <button type="button" className="btn" aria-label={`More ${k.label} bots`} disabled={n >= bots.maxPerKind || total >= bots.max || k.benched} onClick={() => set(k.kind, n + 1)}>
                         +
                       </button>
                     </div>
