@@ -268,7 +268,7 @@ export interface WinEntry {
 
 export interface RoomBots {
   /** The kinds the room's bot brains offer, in order. */
-  readonly kinds: readonly { readonly kind: string; readonly label: string; readonly blurb: string }[];
+  readonly kinds: readonly { readonly kind: string; readonly label: string; readonly blurb: string; readonly benched?: boolean }[];
   /** How many of each are playing. */
   readonly mix: Readonly<Record<string, number>>;
   /** Most bots of one kind, and in all, a `bots` message may ask for. */

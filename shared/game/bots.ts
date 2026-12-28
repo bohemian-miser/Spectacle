@@ -456,9 +456,14 @@ export class Bots {
     return this.bots.map((b) => ({ id: b.id, kind: b.kind, worstMs: this.watches.get(b.id)?.worstMs ?? 0 }));
   }
 
-  /** What a room's players see of its bots (`welcome.bots`, the `bots` event): benched kinds aren't offered. */
+  /** What a room's players see of its bots (`welcome.bots`, the `bots` event): benched kinds are shown as benched instead of missing. */
   roomBots(maxPerKind: number, max: number): RoomBots {
-    const kinds = this.kinds().map((kind) => ({ kind, label: this.set.info[kind]?.label ?? kind, blurb: this.set.info[kind]?.blurb ?? '' }));
+    const kinds = this.set.kinds.map((kind) => ({
+      kind,
+      label: this.set.info[kind]?.label ?? kind,
+      blurb: this.bench.has(kind) ? 'Benched by server (too slow)' : this.set.info[kind]?.blurb ?? '',
+      benched: this.bench.has(kind) ? true : undefined,
+    }));
     return { kinds, mix: this.mix(), maxPerKind, max };
   }
 

@@ -112,7 +112,7 @@ describe('the bot watchdog', () => {
     }
     expect(g.bots.mix()).toEqual({ wanderer: 2 });
     expect(g.bots.kinds()).not.toContain('sloth');
-    expect(g.bots.roomBots(3, 6).kinds.map((k) => k.kind)).not.toContain('sloth');
+    expect(g.bots.roomBots(3, 6).kinds.find((k) => k.kind === 'sloth')?.benched).toBe(true);
     expect(g.bots.benched().map((t) => t.kind)).toEqual(['sloth']);
     // Asking for it again — the room's choice, live tuning's mix — adds nothing.
     expect(g.bots.reconcile({ wanderer: 2, sloth: 2 }, g.now()).filter((e) => e.t === 'join')).toEqual([]);
